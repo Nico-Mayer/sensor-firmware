@@ -1,5 +1,10 @@
 schema: spec-driven
 
+context: |
+  Firmware: Arduino framework (arduino-cli) for an ESP32-S3 climate sensor.
+  No automated tests. Verify by compiling; flashing needs the physical device.
+  Developer tasks run through mise and must work on Windows (Git Bash) and macOS.
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.
