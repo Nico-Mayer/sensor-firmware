@@ -20,11 +20,11 @@
 ## 4. Checks on the device
 
 - [x] 4.1 `mise run flash` uploads to the board with `ESP_PORT` unset. Verify the serial log shows the sensor reading, the WiFi connection and HomeSpan waiting for pairing.
-- [ ] 4.2 Manual, owner: add the accessory in the Home app with the setup code. Verify it shows temperature and humidity that match the OLED, and that a wrong code is refused.
-- [ ] 4.3 Press the button. Verify the OLED turns off and on, also right after a reset while WiFi is still connecting.
-- [ ] 4.4 Manual, owner: power cycle the device. Verify the Home app shows it as reachable again without a new pairing.
-- [ ] 4.5 Manual, owner: switch the WiFi off for two minutes and on again. Verify the OLED keeps updating meanwhile and the accessory comes back in the Home app.
-- [ ] 4.6 Unplug the sensor, or hold its SDA line, for one read. Verify the serial log names the failure and the Home app keeps the last value. The fault status itself is only visible in apps that show it, such as Eve, not in the Home app. Verify the log and value recover after the sensor is back.
+- [x] 4.2 Manual, owner: add the accessory in the Home app with the setup code. Verify it shows temperature and humidity that match the OLED, and that a wrong code is refused.
+- [x] 4.3 Press the button. Verify the OLED turns off and on, also right after a reset while WiFi is still connecting.
+- [x] 4.4 Manual, owner: power cycle the device. Verify the Home app shows it as reachable again without a new pairing.
+- [x] 4.5 Manual, owner: switch the WiFi off for two minutes and on again. Verify the OLED keeps updating meanwhile and the accessory comes back in the Home app.
+- [x] 4.6 Unplug the sensor, or hold its SDA line, for one read. Verify the serial log names the failure and the Home app keeps the last value. The fault status itself is only visible in apps that show it, such as Eve, not in the Home app. Verify the log and value recover after the sensor is back.
 
 ## 5. Wrap up
 
