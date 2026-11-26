@@ -2,6 +2,11 @@
 "aqua:runkids/skillshare" = "0.28"
 hk = { version = "2", workflow = "release.yml" }
 "npm:@fission-ai/openspec" = "latest"
+arduino-cli = "1.5.1"
+
+[env]
+ESP_FQBN = "esp32:esp32:esp32s3"
+ESP_BOARD_OPTIONS = "CDCOnBoot=cdc"
 
 [settings]
 skills.dir = ".agents/skills"
@@ -48,6 +53,55 @@ skillshare init
 mise run skills:sync
 hk install
 """
+
+[tasks.deps]
+description = "Install ESP32 core and firmware libraries"
+shell = "bash -c"
+run = '''
+set -e
+url=https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli core update-index --additional-urls "$url"
+arduino-cli core install esp32:esp32@3.3.11 --additional-urls "$url"
+arduino-cli lib update-index
+arduino-cli lib install --no-deps \
+  "Adafruit SHT4x Library@1.0.5" "Adafruit SSD1306@2.5.17" \
+  "Adafruit GFX Library@2.0.0" "Adafruit BusIO@1.17.4" "Adafruit Unified Sensor@1.1.15"
+'''
+
+[tasks.compile]
+description = "Compile ESP32-S3 firmware"
+shell = "bash -c"
+sources = ["firmware/firmware.ino", "firmware/*.h"]
+outputs = ["firmware/build/**/*"]
+run = '''
+arduino-cli compile \
+  --fqbn "$ESP_FQBN" \
+  --board-options "$ESP_BOARD_OPTIONS" \
+  --output-dir firmware/build \
+  firmware
+'''
+
+[tasks.flash]
+description = "Compile and flash ESP32-S3 firmware"
+depends = ["compile"]
+shell = "bash -c"
+interactive = true
+run = '''
+port="${ESP_PORT:-$(arduino-cli board list | awk '/\(USB\)/ {print $1; exit}')}"
+[ -n "$port" ] || { echo "No USB serial port found. Set ESP_PORT to the device port." >&2; exit 1; }
+echo "Flashing to $port"
+arduino-cli upload --fqbn "$ESP_FQBN" --port "$port" --input-dir firmware/build firmware
+'''
+
+[tasks.monitor]
+description = "Monitor ESP32 serial output"
+shell = "bash -c"
+interactive = true
+run = '''
+port="${ESP_PORT:-$(arduino-cli board list | awk '/\(USB\)/ {print $1; exit}')}"
+[ -n "$port" ] || { echo "No USB serial port found. Set ESP_PORT to the device port." >&2; exit 1; }
+arduino-cli monitor --port "$port" --config baudrate=115200
+'''
 
 [hooks]
 postinstall = "mise run setup"
