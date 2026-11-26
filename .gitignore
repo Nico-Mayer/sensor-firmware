@@ -26,3 +26,7 @@ tmp/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Firmware build output and secrets
+firmware/build/
+firmware/arduino_secrets.h
