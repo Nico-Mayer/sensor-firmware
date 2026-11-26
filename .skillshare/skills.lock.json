@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "skills": {
+    "arduino-cli-board-ops": {
+      "source": "github.com/ripred/arduino-cli-skills/skills/arduino-cli-board-ops",
+      "commit": "b91b49ee6cc6ebec28c9b5cb8683fea7c92ef28c",
+      "tree_hash": "286b8b09a122cc522340eae56039ffc113d5bee4"
+    },
+    "arduino-cli-build-upload": {
+      "source": "github.com/ripred/arduino-cli-skills/skills/arduino-cli-build-upload",
+      "commit": "b91b49ee6cc6ebec28c9b5cb8683fea7c92ef28c",
+      "tree_hash": "a8464791b541ad663445ce2b940ad5c44aee9412"
+    },
+    "arduino-cli-debug-monitor": {
+      "source": "github.com/ripred/arduino-cli-skills/skills/arduino-cli-debug-monitor",
+      "commit": "b91b49ee6cc6ebec28c9b5cb8683fea7c92ef28c",
+      "tree_hash": "8c0818666fd1a118946ae880630dcd6ecb0e2c6b"
+    },
+    "arduino-cli-lib-ops": {
+      "source": "github.com/ripred/arduino-cli-skills/skills/arduino-cli-lib-ops",
+      "commit": "b91b49ee6cc6ebec28c9b5cb8683fea7c92ef28c",
+      "tree_hash": "18d8f51cff9e4b77704cdfe59f8d786feac77e23"
+    }
+  }
+}

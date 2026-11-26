@@ -4,6 +4,16 @@ targets:
   - universal
   - claude
 
+skills:
+  - name: arduino-cli-board-ops
+    source: github.com/ripred/arduino-cli-skills/skills/arduino-cli-board-ops
+  - name: arduino-cli-build-upload
+    source: github.com/ripred/arduino-cli-skills/skills/arduino-cli-build-upload
+  - name: arduino-cli-debug-monitor
+    source: github.com/ripred/arduino-cli-skills/skills/arduino-cli-debug-monitor
+  - name: arduino-cli-lib-ops
+    source: github.com/ripred/arduino-cli-skills/skills/arduino-cli-lib-ops
+
 ignore:
   - .DS_Store
   - .git/

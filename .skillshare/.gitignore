@@ -2,4 +2,9 @@
 logs/
 trash/
 backups/
+skills/arduino-cli-board-ops/
+skills/arduino-cli-build-upload/
+skills/arduino-cli-debug-monitor/
+skills/arduino-cli-lib-ops/
+skills/.metadata.json
 # END SKILLSHARE MANAGED
