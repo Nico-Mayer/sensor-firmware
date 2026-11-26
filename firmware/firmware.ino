@@ -32,6 +32,7 @@ bool sensorReady = false;
 bool displayReady = false;
 bool displayOn = true;
 bool hasReading = false;
+bool sensorFault = false;
 bool lastButtonReading = HIGH;
 bool stableButtonState = HIGH;
 float lastTemperature = 0;
@@ -43,8 +44,8 @@ bool due(uint32_t deadline) {
   return static_cast<int32_t>(millis() - deadline) >= 0;
 }
 
-void renderReading() {
-  if (!displayReady || !displayOn || !hasReading) {
+void renderDisplay() {
+  if (!displayReady || !displayOn || (!hasReading && !sensorFault)) {
     return;
   }
 
@@ -52,6 +53,14 @@ void renderReading() {
   display.setTextColor(SSD1306_WHITE);
   display.setTextSize(2);
   display.setCursor(0, 8);
+  if (sensorFault) {
+    display.println("Sensor");
+    display.setCursor(0, 38);
+    display.println("error");
+    display.display();
+    return;
+  }
+
   display.print("T: ");
   display.print(lastTemperature, 1);
   display.println(" C");
@@ -87,10 +96,11 @@ void updateButton() {
   }
 
   display.ssd1306_command(displayOn ? SSD1306_DISPLAYON : SSD1306_DISPLAYOFF);
-  renderReading();
+  renderDisplay();
 }
 
 void setFault(bool fault) {
+  sensorFault = fault;
   int value = fault ? 1 : 0;
   // setVal always notifies HomeKit, so only send real changes.
   if (temperatureFault->getVal() != value) {
@@ -102,6 +112,7 @@ void setFault(bool fault) {
 void measurementFailed(const char *reason) {
   Serial.println(reason);
   setFault(true);
+  renderDisplay();
   nextMeasureAt = millis() + RETRY_INTERVAL_MS;
 }
 
@@ -138,7 +149,7 @@ void measure() {
   temperatureValue->setVal(lastTemperature);
   humidityValue->setVal(lastHumidity);
   setFault(false);
-  renderReading();
+  renderDisplay();
 }
 
 void setup() {
