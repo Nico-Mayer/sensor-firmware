@@ -144,6 +144,9 @@ void measure() {
 void setup() {
   Serial.begin(115200);
   pinMode(BUTTON_PIN, INPUT_PULLUP);
+  // Start from the real idle level, otherwise a button that idles LOW counts as a press at boot.
+  delay(10);
+  lastButtonReading = stableButtonState = digitalRead(BUTTON_PIN);
 
   Wire.begin(SDA_PIN, SCL_PIN);
   Wire.setClock(400000);
