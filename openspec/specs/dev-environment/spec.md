@@ -50,7 +50,7 @@ The Arduino CLI, the ESP32 board core and every Arduino library the sketch needs
 
 ### Requirement: Network credentials are never committed
 
-The firmware SHALL read its WiFi credentials and ingest URL from a gitignored secrets header. A committed example of that header SHALL list every value a developer must fill in.
+The firmware SHALL read its WiFi credentials and its HomeKit setup code from a gitignored secrets header. A committed example of that header SHALL list every value a developer must fill in.
 
 #### Scenario: Secrets header is ignored
 
